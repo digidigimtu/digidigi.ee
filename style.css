@@ -1,7 +1,14 @@
+/* Shared by / (English), /et/ (Estonian) and 404.html.
+
+   Design tokens: every colour, font, size, radius and spacing value lives in
+   :root below. The rules further down only refer to these variables, so a new
+   design system can be dropped in by changing this one block. */
+
 /* ── Reset & base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
+  /* Colours */
   --blue:    #1a3a5c;
   --accent:  #0c74b5;
   --light:   #f4f7fa;
@@ -10,16 +17,61 @@
   --border:  #dce4ec;
   --white:   #ffffff;
   --on-blue: #a8c8e8;
-  --radius:  8px;
-  --max-w:   860px;
+
+  /* Typography */
+  --font-body:      'Segoe UI', system-ui, -apple-system, sans-serif;
+  --fs-label:       0.78rem;
+  --fs-small:       0.85rem;
+  --fs-card:        0.92rem;
+  --fs-body:        1rem;
+  --fs-lead:        1.05rem;
+  --fs-icon:        1.5rem;
+  --fs-h2:          1.45rem;
+  --fs-h1:          clamp(1.8rem, 5vw, 2.8rem);
+  --lh-body:        1.7;
+  --lh-tight:       1.4;
+  --fw-normal:      400;
+  --fw-medium:      500;
+  --fw-semibold:    600;
+  --fw-bold:        700;
+  --tracking-tight: -0.02em;
+  --tracking-wide:  0.08em;
+
+  /* Spacing */
+  --space-2xs: 0.25rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.25rem;
+  --space-xl:  1.5rem;
+  --space-2xl: 2rem;
+  --space-3xl: 2.5rem;
+  --space-4xl: 3rem;
+  --space-5xl: 3.5rem;
+
+  /* Shape & layout */
+  --radius:       8px;
+  --radius-sm:    2px;
+  --border-w:     1px;
+  --rule-w:       3px;
+  --focus-w:      3px;
+  --focus-offset: 3px;
+  --logo-size:    88px;
+  --card-min:     340px;
+  --label-col:    11rem;
+  --max-w:        860px;
 }
 
 html { scroll-behavior: smooth; }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--text);
   background: var(--white);
   min-height: 100vh;
@@ -29,50 +81,133 @@ body {
 
 main { flex: 1; }
 
+/* ── Accessibility helpers ── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hidden until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: var(--space-md);
+  z-index: 10;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--white);
+  color: var(--blue);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus { transform: none; }
+
+/* Keep headings clear of the viewport edge when jumped to. */
+section[id] { scroll-margin-top: var(--space-md); }
+
 /* ── Layout ──
    Sections are full-width bands and own the vertical spacing.
    .container sits inside them and owns the width and side gutters. */
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 var(--space-xl);
 }
 
 /* ── Header ── */
 header {
   background: var(--blue);
   color: var(--white);
-  padding: 3.5rem 0 3rem;
+  padding: 0 0 var(--space-4xl);
   text-align: center;
+}
+
+/* Top bar: section links on the left, language switch on the right. */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-xl);
+  padding-top: var(--space-md);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-2xl);
+  font-size: var(--fs-card);
+}
+
+.topbar ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-lg);
+}
+
+.topbar a {
+  display: inline-block;
+  padding: var(--space-2xs) 0;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.topbar a:hover { text-decoration: underline; }
+
+/* Stays on the right even when it is the only item (404 page). */
+.lang-switch { margin-left: auto; }
+
+.lang-switch ul { gap: var(--space-xs); }
+
+.lang-switch li + li {
+  padding-left: var(--space-xs);
+  border-left: var(--border-w) solid var(--on-blue);
+}
+
+.lang-switch a { font-weight: var(--fw-semibold); }
+
+.lang-switch a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: var(--space-2xs);
 }
 
 .logo-mark {
   display: block;
-  width: 88px;
-  height: 88px;
-  margin: 0 auto 0.75rem;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin: 0 auto var(--space-sm);
 }
 
 header h1 {
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.4rem;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+  margin-bottom: var(--space-xs);
 }
 
 .tagline {
-  font-size: 1.05rem;
+  font-size: var(--fs-lead);
   color: var(--on-blue);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
+}
+
+/* One-line legal identity under the tagline. */
+.org-facts {
+  margin-top: var(--space-md);
+  font-size: var(--fs-card);
+  color: var(--white);
 }
 
 /* ── Sections ── */
 section {
-  padding: 3.5rem 0;
+  padding: var(--space-5xl) 0;
 }
 
 section + section {
-  border-top: 1px solid var(--border);
+  border-top: var(--border-w) solid var(--border);
 }
 
 section:nth-child(even) {
@@ -80,98 +215,153 @@ section:nth-child(even) {
 }
 
 h2 {
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
   color: var(--blue);
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 3px solid var(--accent);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-w) solid var(--accent);
   display: inline-block;
 }
 
-p { margin-bottom: 1rem; }
+p { margin-bottom: var(--space-md); }
 p:last-child { margin-bottom: 0; }
 
 /* ── Links ── */
 main a { color: var(--accent); }
 
 a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline: var(--focus-w) solid var(--accent);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-sm);
 }
 
-header a:focus-visible { outline-color: var(--white); }
+header a:focus-visible,
+footer a:focus-visible { outline-color: var(--white); }
+
+.skip-link:focus-visible { outline-color: var(--accent); }
+
+/* ── Mission statement ── */
+.mission {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--light);
+  border-left: var(--rule-w) solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.mission h3 {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--muted);
+  margin-bottom: var(--space-2xs);
+}
+
+.mission p {
+  font-size: var(--fs-lead);
+  color: var(--blue);
+  font-weight: var(--fw-medium);
+}
 
 /* ── Activities list ── */
 .activities {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 1.25rem;
-  margin-top: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min), 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xs);
 }
 
 .activities li {
   display: flex;
-  gap: 1rem;
+  gap: var(--space-md);
   background: var(--white);
-  border: 1px solid var(--border);
+  border: var(--border-w) solid var(--border);
   border-radius: var(--radius);
-  padding: 1.1rem 1.25rem;
+  padding: var(--space-md) var(--space-lg);
 }
 
 .activities .icon {
-  font-size: 1.5rem;
+  font-size: var(--fs-icon);
   flex-shrink: 0;
-  line-height: 1.4;
+  line-height: var(--lh-tight);
 }
 
-.activities strong {
-  display: block;
+.activities h3 {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
   color: var(--blue);
-  margin-bottom: 0.2rem;
+  margin-bottom: var(--space-2xs);
 }
 
 .activities p {
-  font-size: 0.92rem;
+  font-size: var(--fs-card);
   color: var(--muted);
   margin: 0;
 }
+
+/* ── Organisation details ── */
+.org-details {
+  display: grid;
+  grid-template-columns: var(--label-col) 1fr;
+  margin-top: var(--space-xs);
+  background: var(--white);
+  border: var(--border-w) solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-xs) var(--space-lg);
+}
+
+.org-details dt,
+.org-details dd {
+  padding: var(--space-sm) 0;
+  border-bottom: var(--border-w) solid var(--border);
+}
+
+.org-details dt:last-of-type,
+.org-details dd:last-of-type { border-bottom: 0; }
+
+.org-details dt,
+.contact-item .label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--muted);
+}
+
+.org-details dt {
+  padding-right: var(--space-md);
+  /* Line the small label up with the first line of the value. */
+  line-height: calc(var(--fs-body) * var(--lh-body));
+}
+
+.org-details dd { overflow-wrap: anywhere; }
+
+.register-link { margin-top: var(--space-lg); }
 
 /* ── Contact ── */
 .contact-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  margin-top: 0.5rem;
+  gap: var(--space-2xl);
+  margin-top: var(--space-lg);
 }
 
 .contact-item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-2xs);
 }
 
-.contact-item .label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.contact-item a {
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.contact-item a:hover { text-decoration: underline; }
+.contact-item a { font-weight: var(--fw-medium); }
 
 address {
   font-style: normal;
   color: var(--text);
-  line-height: 1.5;
+  line-height: var(--lh-tight);
 }
 
 /* ── Footer ── */
@@ -179,13 +369,21 @@ footer {
   background: var(--blue);
   color: var(--on-blue);
   text-align: center;
-  padding: 1.5rem 0;
-  font-size: 0.85rem;
+  padding: var(--space-xl) 0;
+  font-size: var(--fs-small);
 }
+
+footer a { color: var(--white); }
 
 /* ── Responsive ── */
 @media (max-width: 600px) {
-  header { padding: 2.5rem 0 2rem; }
-  section { padding: 2.5rem 0; }
+  header { padding-bottom: var(--space-2xl); }
+  .topbar { margin-bottom: var(--space-xl); }
+  section { padding: var(--space-3xl) 0; }
   .activities { grid-template-columns: 1fr; }
+
+  /* Stack each label above its value. */
+  .org-details { grid-template-columns: 1fr; }
+  .org-details dt { padding-bottom: 0; border-bottom: 0; }
+  .org-details dd { padding-top: 0; }
 }
