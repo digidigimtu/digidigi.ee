@@ -65,3 +65,16 @@ Then open <http://localhost:8000/> and <http://localhost:8000/et/>.
 ## Reporting a security issue
 
 See <https://digidigi.ee/.well-known/security.txt>.
+
+## Design system
+
+The look follows the Digidigi design system, direction "Signaal": deep navy brand surfaces,
+signal-blue links and icons, Space Grotesk for headings and Inter for text. All values are
+custom properties in `:root` at the top of `style.css`.
+
+- `fonts/` holds the self-hosted font files (SIL Open Font License, licence texts alongside),
+  so the site loads nothing from third-party servers.
+- Activity icons are inline SVG line icons (24 px grid, 1.75 stroke). Do not use emoji as icons.
+- `logo.svg` and `favicon.svg` use the system colours; `favicon.ico` and `apple-touch-icon.png`
+  are rendered from `favicon.svg`. `og-image.png` still shows the earlier colours.
+- The contact address is info@digidigi.ee (Google Workspace).
