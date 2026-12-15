@@ -6,6 +6,9 @@
 include:
   - .well-known
 
+# Ordinary folders such as et/ (the Estonian page) are published as they are and
+# need no entry here. Only names starting with a dot, underscore or hash are skipped.
+
 # Not part of the website. Setting this list replaces GitHub Pages' own default,
 # which is to leave out CNAME, so CNAME has to be named here as well.
 exclude:
