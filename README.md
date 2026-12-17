@@ -10,8 +10,10 @@ Plain HTML and CSS with no build step and no JavaScript. GitHub Pages publishes 
 
 | File | Purpose |
 |---|---|
-| `index.html` | The English page, served at `/`. This is the default language |
-| `et/index.html` | The Estonian page, served at `/et/` |
+| `index.html` | The English home page, served at `/`. This is the default language |
+| `about/`, `what-we-do/`, `organisation/`, `contact/` | English sub-pages, each an `index.html` in its own folder |
+| `et/index.html` | The Estonian home page, served at `/et/` |
+| `et/meist/`, `et/tegevus/`, `et/yhing/`, `et/kontakt/` | Estonian sub-pages, in the same order as the English ones |
 | `style.css` | One stylesheet shared by both pages and `404.html` |
 | `404.html` | Shown for any address that does not exist; written in both languages |
 | `logo.svg` | Temporary "DD" logo |
@@ -23,8 +25,12 @@ Plain HTML and CSS with no build step and no JavaScript. GitHub Pages publishes 
 
 ## Two languages
 
-The English and Estonian pages are two hand-written files with the same structure.
-There is no generator, so **every content change has to be made in both files**.
+Every page exists twice, in English and in Estonian, as plain HTML files with the same
+structure. There is no generator, so **every content change has to be made in both
+language versions**, and a change to the top bar or footer in all ten pages.
+
+The sub-page texts restate the statutes (purpose, activities, membership, governance,
+use of income). Keep them in line with the statutes filed in the business register.
 
 - English stays at `/` because that address is already known to search engines and
   is the one submitted for review. `hreflang="x-default"` points to it as well.
@@ -32,7 +38,8 @@ There is no generator, so **every content change has to be made in both files**.
   `<link rel="alternate" hreflang="…">`. The same pairs are repeated in `sitemap.xml`.
 - The EN | ET switch in the top bar and the link in the footer are plain links.
 - `et/index.html` reaches the shared files with `../` (`../style.css`, `../logo.svg`).
-  `404.html` uses paths starting with `/` because it can be shown at any depth.
+  The sub-pages and `404.html` use paths starting with `/`, so preview them through a
+  local server (below), not by opening the files directly.
 - The organisation's details (name, registry code, VAT number, address, e-mail) appear
   in the header line, the "Organisation details" section, the footer and the JSON-LD
   block of both pages. They must match the
@@ -50,13 +57,14 @@ To apply a new design system, change the values there.
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/> and <http://localhost:8000/et/>.
+Then open <http://localhost:8000/> and <http://localhost:8000/et/> and follow the links.
 
 ## Keep up to date
 
 - `.well-known/security.txt` has an `Expires` date of 1 November 2027. Move it forward
   before then, and change the contact once a domain mailbox exists.
-- `sitemap.xml` has a `lastmod` date for each language. Update it when the page content changes.
+- `sitemap.xml` lists all ten pages with a `lastmod` date each. Update it when page content changes
+  and add both language versions when a page is added.
 - `og-image.png` carries English text and is used for both languages.
 - The PNG and ICO icons are rendered from the SVG files. Regenerate them if the logo changes.
 - GitHub Pages skips folders that start with a dot, except `.well-known`, which

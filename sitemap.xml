@@ -3,16 +3,72 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://digidigi.ee/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/" />
   </url>
   <url>
     <loc>https://digidigi.ee/et/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/about/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/about/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/meist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/about/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/et/meist/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/about/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/meist/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/about/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/what-we-do/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/what-we-do/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/tegevus/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/what-we-do/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/et/tegevus/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/what-we-do/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/tegevus/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/what-we-do/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/organisation/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/organisation/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/yhing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/organisation/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/et/yhing/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/organisation/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/yhing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/organisation/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/contact/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/contact/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/kontakt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/contact/" />
+  </url>
+  <url>
+    <loc>https://digidigi.ee/et/kontakt/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://digidigi.ee/contact/" />
+    <xhtml:link rel="alternate" hreflang="et" href="https://digidigi.ee/et/kontakt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://digidigi.ee/contact/" />
   </url>
 </urlset>
